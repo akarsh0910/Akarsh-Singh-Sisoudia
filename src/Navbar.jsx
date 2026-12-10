@@ -28,7 +28,7 @@ export default function Navbar() {
       </div>
       
       <div className="hidden gap-8 font-mono text-xs uppercase tracking-widest text-gray-600 dark:text-gray-400 md:flex">
-        <span>Lucknow, IND</span>
+        <span>Ghaziabad, NCR</span>
         <span>{time}</span>
         <span className="text-green-500 flex items-center gap-2">
           <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>

@@ -181,18 +181,44 @@ function Home({ isDark, setIsDark }) {
   const timeline = [
     {
       year: "2026",
-      title: "Software Development Intern",
-      desc: "Built predictive market backend at Dunitech Soft Solutions using Node.js, Express, TypeScript, and Prisma ORM.",
+      title: "Software Development Intern · Dunitech Soft Solutions",
+      desc: "Jun 2026 – Jul 2026. Built backend REST APIs and core workflows for a prediction market platform using Node.js, Express.js, TypeScript, PostgreSQL (Prisma ORM), and Redis caching. Tested APIs with Postman and authored system architecture docs in an Agile workflow.",
+    },
+    {
+      year: "2025",
+      title: "NPTEL NLP Certification (Elite)",
+      desc: "Earned Elite certification in Natural Language Processing from IIT Kharagpur.",
     },
     {
       year: "2024",
-      title: "Hackathon Finalist",
-      desc: "Secured 5th place out of 1000 participants building HackHub, an event management platform.",
+      title: "Hackathon Finalist (Top 0.5%)",
+      desc: "Secured 5th place among ~1,000 participants by building HackHub, a full-stack event management platform with Next.js and Firebase.",
     },
     {
-      year: "2023",
-      title: "CS Undergraduate",
-      desc: "Began B.Tech at SRM Institute of Science and Technology focusing on AI, ML, and CS fundamentals.",
+      year: "2023–27",
+      title: "B.Tech CSE (AI & ML) · SRMIST",
+      desc: "Pursuing B.Tech in Computer Science and Engineering (AI & ML) at SRM Institute of Science and Technology, Ghaziabad (CGPA: 7.91/10).",
+    },
+  ];
+
+  const skillGroups = [
+    { title: "Languages", skills: ["Java", "Python", "JavaScript", "SQL", "C++"] },
+    { title: "Front-End", skills: ["React.js", "Next.js", "HTML5", "CSS3"] },
+    {
+      title: "Back-End",
+      skills: ["Spring Boot", "Node.js", "Express.js", "RESTful APIs", "JWT Auth & RBAC", "WebSocket"],
+    },
+    {
+      title: "Databases & ORM",
+      skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase/Firestore", "Prisma ORM", "Hibernate/JPA"],
+    },
+    {
+      title: "DevOps & Tools",
+      skills: ["Git", "GitHub", "Docker", "Maven", "CI/CD", "AWS (EC2, S3, IAM)", "Postman"],
+    },
+    {
+      title: "ML & CS",
+      skills: ["Machine Learning", "Scikit-learn", "Pandas", "NumPy", "DSA (200+ solved)", "OOP", "DBMS", "OS", "Computer Networks"],
     },
   ];
 
@@ -227,7 +253,7 @@ function Home({ isDark, setIsDark }) {
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div className="relative z-10">
             <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-black/45 dark:text-white/45">
-              Software developer · Lucknow, India
+              Software developer · Ghaziabad, NCR
             </p>
             <h1 className="text-5xl font-black leading-[1.05] tracking-tighter sm:text-7xl lg:text-8xl">
               Hi, I’m
@@ -254,8 +280,7 @@ function Home({ isDark, setIsDark }) {
               </span>
             </div>
             <p className="mt-7 max-w-xl text-base leading-7 text-black/55 dark:text-white/50 sm:text-lg">
-              I turn thoughtful ideas into useful digital experiences, bringing
-              full-stack engineering and a love of detail to every build.
+              Computer Science undergraduate and Software Development Intern building full-stack web applications and RESTful APIs with React, Node.js, Spring Boot, PostgreSQL, and Docker — with 200+ DSA problems solved.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a
@@ -269,6 +294,14 @@ function Home({ isDark, setIsDark }) {
                 className="rounded-full border border-black/15 px-6 py-3 text-sm font-semibold text-black/80 transition-colors hover:border-black/40 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:border-white/15 dark:text-white/80 dark:hover:border-white/40 dark:hover:text-white"
               >
                 Get in touch
+              </a>
+              <a
+                href="/Akarsh_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-black/15 px-6 py-3 text-sm font-semibold text-black/80 transition-colors hover:border-black/40 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:border-white/15 dark:text-white/80 dark:hover:border-white/40 dark:hover:text-white"
+              >
+                Resume ↗
               </a>
             </div>
           </div>
@@ -350,6 +383,42 @@ function Home({ isDark, setIsDark }) {
       </section>
 
       <section
+        id="skills"
+        className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
+      >
+        <div className="mb-12">
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-black/45 dark:text-white/40">
+            Tools of the trade
+          </p>
+          <h2 className="section-title text-5xl font-black tracking-tighter sm:text-6xl md:text-7xl">
+            Technical skills.
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group) => (
+            <div
+              key={group.title}
+              className="border-t border-black/10 pt-5 dark:border-white/10"
+            >
+              <h3 className="mb-4 text-lg font-semibold tracking-tight">
+                {group.title}
+              </h3>
+              <ul className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-full border border-black/10 px-3 py-1.5 text-sm text-black/65 dark:border-white/10 dark:text-white/65"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section
         id="about"
         ref={horizontalSectionRef}
         className="h-screen min-h-[620px] w-full overflow-hidden border-y border-black/10 bg-[#eaeaea] dark:border-white/[0.08] dark:bg-[#0a0a0a]"
@@ -417,6 +486,23 @@ function Home({ isDark, setIsDark }) {
         >
           Say hello
         </button>
+        <nav
+          aria-label="Social and contact links"
+          className="mt-14 flex flex-wrap justify-center gap-x-7 gap-y-3 text-sm font-medium text-black/55 dark:text-white/55"
+        >
+          <a href="https://github.com/akarsh0910" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-black dark:hover:text-white">
+            GitHub ↗
+          </a>
+          <a href="https://www.linkedin.com/in/akarshsisoudia" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-black dark:hover:text-white">
+            LinkedIn ↗
+          </a>
+          <a href="https://leetcode.com/u/akarsh_1010/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-black dark:hover:text-white">
+            LeetCode ↗
+          </a>
+          <a href="mailto:akarshsisoudia7@gmail.com" className="transition-colors hover:text-black dark:hover:text-white">
+            Email
+          </a>
+        </nav>
         <p className="mt-20 font-mono text-[10px] uppercase tracking-[0.2em] text-black/35 dark:text-white/25">
           © {new Date().getFullYear()} Akarsh · Built with care
         </p>
@@ -455,7 +541,7 @@ function Home({ isDark, setIsDark }) {
               Tell me about your project.
             </h2>
             <form
-              action="https://formspree.io/f/YOUR_ENDPOINT_HERE"
+              action="https://formspree.io/f/moewjoqv"
               method="POST"
               className="space-y-6"
             >
