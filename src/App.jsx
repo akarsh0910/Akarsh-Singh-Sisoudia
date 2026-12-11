@@ -514,7 +514,7 @@ function Home({ isDark, setIsDark }) {
           </a>
         </nav>
         <p className="mt-20 font-mono text-[10px] uppercase tracking-[0.2em] text-black/35 dark:text-white/25">
-          © {new Date().getFullYear()} Akarsh · Built with care
+          © {new Date().getFullYear()} Akarsh Singh Sisoudia. All rights reserved.
         </p>
       </section>
 
