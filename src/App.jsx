@@ -199,6 +199,16 @@ function Home({ isDark, setIsDark }) {
       title: "B.Tech CSE (AI & ML) · SRMIST",
       desc: "Pursuing B.Tech in Computer Science and Engineering (AI & ML) at SRM Institute of Science and Technology, Ghaziabad (CGPA: 7.91/10).",
     },
+    {
+      year: "2022-2023",
+      title: "City Motessori School . ISC 12th Grade",
+      desc: "Completed ISC 12th grade with a focus on science and mathematics. (Percentage: 87.8%)",
+    },
+    {
+      year: "2020-2021",
+      title: "City Motessori School . ICSE 10th Grade",
+      desc: "Completed ICSE 10th grade with a focus on science and mathematics. (Percentage: 90.83%)",
+    },
   ];
 
   const skillGroups = [
