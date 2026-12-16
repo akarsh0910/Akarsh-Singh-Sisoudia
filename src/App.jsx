@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Route, Routes, useNavigate } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Navbar from "./Navbar";
 import ProjectPage from "./ProjectPage";
 import profileImg from "./assets/profile.png";
+import ProjectsSection from "./components/projects/ProjectsSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,7 +19,6 @@ function Home({ isDark, setIsDark }) {
   const pullTimelineRef = useRef(null);
   const horizontalSectionRef = useRef(null);
   const horizontalTrackRef = useRef(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (!isContactOpen) return undefined;
@@ -156,27 +156,6 @@ function Home({ isDark, setIsDark }) {
         "<",
       );
   };
-
-  const projects = [
-    {
-      title: "TaskFlow",
-      slug: "taskflow",
-      desc: "Spring Boot, React & Docker Scheduling",
-      color: "bg-blue-900",
-    },
-    {
-      title: "HackHub",
-      slug: "hackhub",
-      desc: "Next.js & Firebase Event Platform",
-      color: "bg-purple-900",
-    },
-    {
-      title: "Multi-Compiler",
-      slug: "multi-compiler",
-      desc: "Node.js & Docker Code Execution",
-      color: "bg-emerald-900",
-    },
-  ];
 
   const timeline = [
     {
@@ -330,67 +309,7 @@ function Home({ isDark, setIsDark }) {
         </span>
       </section>
 
-      <section
-        id="work"
-        className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
-      >
-        <div className="mb-12 flex flex-col justify-between gap-5 sm:mb-16 sm:flex-row sm:items-end">
-          <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-black/45 dark:text-white/40">
-              Selected work · 01—03
-            </p>
-            <h2 className="section-title text-5xl font-black tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl">
-              Open a door.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-6 text-black/55 dark:text-white/45">
-            A few things I’ve built, each with a different problem to solve.
-            Hover or focus a door to take a look inside.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
-          {projects.map((project, index) => (
-            <button
-              key={project.slug}
-              type="button"
-              aria-label={`Open ${project.title} project case study`}
-              onClick={() => navigate(`/project/${project.slug}`)}
-              className="group relative h-[420px] cursor-pointer rounded-2xl text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[460px]"
-              style={{ perspective: "1200px" }}
-            >
-              <span className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-7 dark:border-white/10 dark:bg-[#181818] sm:p-8">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/35">
-                  Case study · 0{index + 1}
-                </span>
-                <span>
-                  <span className="mb-3 block text-2xl font-semibold tracking-tight">
-                    {project.title}
-                  </span>
-                  <span className="block max-w-[15rem] text-sm leading-6 text-black/55 dark:text-white/50">
-                    {project.desc}
-                  </span>
-                  <span className="mt-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-black/70 dark:text-white/70">
-                    View project
-                    <span aria-hidden="true">↗</span>
-                  </span>
-                </span>
-              </span>
-              <span
-                aria-hidden="true"
-                className={`absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.12] via-transparent to-black/40 ${project.color} shadow-2xl transition-transform duration-[800ms] ease-in-out [transform-style:preserve-3d] [backface-visibility:hidden] [transform-origin:left_center] group-hover:[transform:rotateY(-105deg)] group-focus-visible:[transform:rotateY(-105deg)]`}
-              >
-                <span className="absolute inset-4 rounded-xl border border-white/10" />
-                <span className="absolute inset-0 bg-gradient-to-b from-white/[0.08] via-transparent to-black/30" />
-                <span className="absolute right-5 top-1/2 h-12 w-3 -translate-y-1/2 rounded-full border border-white/25 bg-gradient-to-r from-white/10 to-black/30 shadow-[0_2px_8px_rgba(0,0,0,0.5)]" />
-                <span className="mt-6 font-mono text-xs uppercase tracking-[0.3em] text-white/40">
-                  Door 0{index + 1}
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
+      <ProjectsSection />
 
       <section
         id="skills"
